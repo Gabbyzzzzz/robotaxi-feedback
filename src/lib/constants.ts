@@ -56,11 +56,11 @@ export const SENTIMENT_LABELS: Record<Sentiment, string> = {
 
 export const SENTIMENT_ORDER: Sentiment[] = ["negative", "neutral", "positive"];
 
-// Tailwind 色号建议（shadcn slate 主题下的语义色）
+// Sentiment badge colors — D-15: green (positive) / gray (neutral) / red (negative)
 export const SENTIMENT_BADGE_CLASS: Record<Sentiment, string> = {
-  positive: "bg-emerald-100 text-emerald-700 border-emerald-200",
-  neutral: "bg-slate-100 text-slate-700 border-slate-200",
-  negative: "bg-rose-100 text-rose-700 border-rose-200",
+  positive: "bg-green-100 text-green-700 border-green-200",
+  neutral:  "bg-gray-100 text-gray-700 border-gray-200",
+  negative: "bg-red-100 text-red-700 border-red-200",
 };
 
 // ============================================================
@@ -76,10 +76,11 @@ export const SEVERITY_LABELS: Record<Severity, string> = {
 
 export const SEVERITY_ORDER: Severity[] = ["critical", "high", "medium", "low"];
 
+// Severity badge colors — D-14: red (critical) / orange (high) / yellow (medium) / gray (low)
 export const SEVERITY_BADGE_CLASS: Record<Severity, string> = {
-  low: "bg-slate-100 text-slate-700 border-slate-200",
-  medium: "bg-amber-100 text-amber-700 border-amber-200",
-  high: "bg-orange-100 text-orange-700 border-orange-200",
+  low:      "bg-gray-100 text-gray-700 border-gray-200",
+  medium:   "bg-yellow-100 text-yellow-700 border-yellow-200",
+  high:     "bg-orange-100 text-orange-700 border-orange-200",
   critical: "bg-red-100 text-red-700 border-red-200",
 };
 

@@ -18,6 +18,8 @@ import {
   TIME_OF_DAY_LABELS,
   WEATHER_LABELS,
   FEEDBACK_STATUS_LABELS,
+  SEVERITY_BADGE_CLASS,
+  SENTIMENT_BADGE_CLASS,
   getLabel,
 } from "./constants";
 
@@ -103,5 +105,39 @@ describe("constants: ordered arrays", () => {
     for (const c of allCats) {
       expect(CATEGORY_ORDER).toContain(c);
     }
+  });
+});
+
+describe("constants: SEVERITY_BADGE_CLASS matches D-14 palette", () => {
+  it("critical uses red", () => {
+    expect(SEVERITY_BADGE_CLASS.critical).toContain("bg-red-");
+    expect(SEVERITY_BADGE_CLASS.critical).toContain("text-red-");
+  });
+  it("high uses orange", () => {
+    expect(SEVERITY_BADGE_CLASS.high).toContain("bg-orange-");
+    expect(SEVERITY_BADGE_CLASS.high).toContain("text-orange-");
+  });
+  it("medium uses yellow", () => {
+    expect(SEVERITY_BADGE_CLASS.medium).toContain("bg-yellow-");
+    expect(SEVERITY_BADGE_CLASS.medium).toContain("text-yellow-");
+  });
+  it("low uses gray", () => {
+    expect(SEVERITY_BADGE_CLASS.low).toContain("bg-gray-");
+    expect(SEVERITY_BADGE_CLASS.low).toContain("text-gray-");
+  });
+});
+
+describe("constants: SENTIMENT_BADGE_CLASS matches D-15 palette", () => {
+  it("positive uses green", () => {
+    expect(SENTIMENT_BADGE_CLASS.positive).toContain("bg-green-");
+    expect(SENTIMENT_BADGE_CLASS.positive).toContain("text-green-");
+  });
+  it("neutral uses gray", () => {
+    expect(SENTIMENT_BADGE_CLASS.neutral).toContain("bg-gray-");
+    expect(SENTIMENT_BADGE_CLASS.neutral).toContain("text-gray-");
+  });
+  it("negative uses red", () => {
+    expect(SENTIMENT_BADGE_CLASS.negative).toContain("bg-red-");
+    expect(SENTIMENT_BADGE_CLASS.negative).toContain("text-red-");
   });
 });
