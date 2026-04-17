@@ -9,6 +9,11 @@
 // 幂等性：若 prisma/fixtures/feedback-texts.json 已覆盖全部 150 个 slot，则跳过 API 调用。
 
 import { config } from "dotenv";
+
+// dotenv must load before any SDK client is constructed
+config({ path: ".env.local" });
+
+import Anthropic from "@anthropic-ai/sdk";
 import {
   readFileSync,
   writeFileSync,
@@ -18,9 +23,9 @@ import {
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import seedrandom from "seedrandom";
-import { anthropic, MODEL } from "../src/lib/ai";
 
-config({ path: ".env.local" });
+const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+const MODEL = process.env.ANTHROPIC_MODEL ?? "claude-sonnet-4-6";
 
 // ---------------------------------------------------------------------------
 // 常量与类型
