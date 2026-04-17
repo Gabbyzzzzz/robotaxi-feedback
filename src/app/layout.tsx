@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
+import { SiteNav } from "@/components/site-nav";
 import "./globals.css";
 
 // 项目根 metadata。title/description 使用英文占位，后续 phase 不强依赖。
@@ -31,8 +32,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {children}
-        {/* 全局 toast 容器（sonner），所有 phase 均可直接调用 toast() */}
+        <SiteNav />
+        <div className="flex-1">{children}</div>
         <Toaster />
       </body>
     </html>
