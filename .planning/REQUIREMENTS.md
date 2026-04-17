@@ -11,7 +11,7 @@
 - [x] **INFRA-02**: App connects to Neon PostgreSQL via Prisma with environment variable for connection string
 - [ ] **INFRA-03**: Seed script generates 150 realistic Robotaxi feedback entries across 4 cities (Guangzhou, Shanghai, Beijing, Wuhan) and 4 channels with correct score distribution (5:25%, 4:20%, 3:25%, 2:18%, 1:12%)
 - [ ] **INFRA-04**: Seed script generates AIEnrichment records for all 150 feedback entries with realistic issue_type, sentiment, severity, vehicle_area classifications
-- [ ] **INFRA-05**: English-to-Chinese label mapping constants defined in `src/lib/constants.ts` covering all enum values (issue types, severity, channels, cities, sentiment)
+- [x] **INFRA-05**: English-to-Chinese label mapping constants defined in `src/lib/constants.ts` covering all enum values (issue types, severity, channels, cities, sentiment)
 
 ### Feedback List
 
@@ -84,7 +84,7 @@
 | INFRA-02 | Phase 1 | Complete |
 | INFRA-03 | Phase 1 | Pending |
 | INFRA-04 | Phase 1 | Pending |
-| INFRA-05 | Phase 1 | Pending |
+| INFRA-05 | Phase 1 | Complete |
 | LIST-01 | Phase 2 | Pending |
 | LIST-02 | Phase 2 | Pending |
 | LIST-03 | Phase 2 | Pending |

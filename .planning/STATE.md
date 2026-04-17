@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Blocked on 01-04-PLAN.md Task 2 (ANTHROPIC_API_KEY placeholder)
-last_updated: "2026-04-17T03:33:01.806Z"
+stopped_at: Completed 01-03-PLAN.md (constants + vitest parity tests)
+last_updated: "2026-04-17T03:38:29.424Z"
 last_activity: 2026-04-17
 progress:
   total_phases: 4
   completed_phases: 0
   total_plans: 5
-  completed_plans: 3
+  completed_plans: 4
   percent: 0
 ---
 
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-04-17)
 ## Current Position
 
 Phase: 01 (foundation-seed-data) — EXECUTING
-Plan: 3 of 5
+Plan: 4 of 5
 Status: Ready to execute
 Last activity: 2026-04-17
 
@@ -54,6 +54,7 @@ Progress: [░░░░░░░░░░] 0%
 *Updated after each plan completion*
 | Phase 01-foundation-seed-data P01 | 10min | 3 tasks | 37 files |
 | Phase 01-foundation-seed-data P02 | 6min | 2 tasks | 5 files |
+| Phase 01-foundation-seed-data P03 | 3min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -72,6 +73,10 @@ Recent decisions affecting current work:
 - [Phase 01-foundation-seed-data]: Prisma 7 config-based datasource via prisma.config.ts (schema.prisma no longer holds URL in P7)
 - [Phase 01-foundation-seed-data]: Offline migration SQL generation via "prisma migrate diff" when DATABASE_URL is a placeholder — artifact is byte-identical to "prisma migrate dev" output, applied later via "prisma migrate deploy"
 - [Phase 01-foundation-seed-data]: src/types/enums.ts is the single import point for Prisma enums across app code; @prisma/client reserved for lib/db.ts only
+- [Phase 01-foundation-seed-data]: src/lib/constants.ts is the single source of truth for English enum -> Chinese label; components must use getLabel() not hardcoded Chinese
+- [Phase 01-foundation-seed-data]: getLabel() returns raw value on miss (fail-soft) — never throws, never undefined; UI survives future DB enum additions
+- [Phase 01-foundation-seed-data]: Vitest (not Jest) as test runner — ESM-native, zero Next.js integration friction; src/**/*.test.ts pattern
+- [Phase 01-foundation-seed-data]: SEVERITY_WEIGHTS encodes Impact Score formula as data (critical=3, high=3, medium=2, low=1) — no magic numbers in Insight code
 
 ### Pending Todos
 
@@ -86,6 +91,6 @@ yet.
 
 ## Session Continuity
 
-Last session: 2026-04-17T03:32:55.404Z
-Stopped at: Blocked on 01-04-PLAN.md Task 2 (ANTHROPIC_API_KEY placeholder)
+Last session: 2026-04-17T03:38:29.421Z
+Stopped at: Completed 01-03-PLAN.md (constants + vitest parity tests)
 Resume file: None

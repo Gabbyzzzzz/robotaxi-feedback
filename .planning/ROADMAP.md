@@ -29,7 +29,7 @@ From empty repo to a deployed internal AI triage tool in four phases. Phase 1 la
 **Plans**: 5 plans
   - [x] 01-01-PLAN.md — Next.js 15 scaffold + Prisma/Anthropic deps + shadcn/ui + env config
   - [x] 01-02-PLAN.md — Prisma schema (3 models, 7 enums) + initial migration + generated client
-  - [ ] 01-03-PLAN.md — Chinese label constants + Vitest parity tests for enum coverage
+  - [x] 01-03-PLAN.md — Chinese label constants + Vitest parity tests for enum coverage
   - [x] 01-04-PLAN.md — 150-slot distribution plan + batched Claude feedback-text generation
   - [ ] 01-05-PLAN.md — Deterministic seed helpers + idempotent seed.ts writing Feedback + AIEnrichment
 
