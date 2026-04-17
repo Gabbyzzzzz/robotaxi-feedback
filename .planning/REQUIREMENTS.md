@@ -1,0 +1,113 @@
+# Requirements: Robotaxi 乘客反馈管理平台
+
+**Defined:** 2026-04-17
+**Core Value:** AI-powered feedback triage that tells ops and PMs exactly which Robotaxi system problems to fix next — without manual review of individual feedback entries.
+
+## v1 Requirements
+
+### Infrastructure
+
+- [ ] **INFRA-01**: Prisma schema defines Feedback, AIEnrichment, InsightSnapshot tables with correct fields and relations
+- [ ] **INFRA-02**: App connects to Neon PostgreSQL via Prisma with environment variable for connection string
+- [ ] **INFRA-03**: Seed script generates 150 realistic Robotaxi feedback entries across 4 cities (Guangzhou, Shanghai, Beijing, Wuhan) and 4 channels with correct score distribution (5:25%, 4:20%, 3:25%, 2:18%, 1:12%)
+- [ ] **INFRA-04**: Seed script generates AIEnrichment records for all 150 feedback entries with realistic issue_type, sentiment, severity, vehicle_area classifications
+- [ ] **INFRA-05**: English-to-Chinese label mapping constants defined in `src/lib/constants.ts` covering all enum values (issue types, severity, channels, cities, sentiment)
+
+### Feedback List
+
+- [ ] **LIST-01**: User can view paginated list of feedback entries (20 per page) with AI tags (issue type, severity, sentiment) visible inline without opening detail
+- [ ] **LIST-02**: User can filter feedback by rating (1-5 stars), date range, city, route, channel, issue type, and severity — filters are composable
+- [ ] **LIST-03**: User can open a detail drawer showing full feedback text, all AI enrichment tags, and metadata (trip route, timestamp, source)
+- [ ] **LIST-04**: User can see total count and active filters displayed clearly; can reset all filters in one action
+- [ ] **LIST-05**: User can sort the feedback list by time (newest/oldest) and by rating (high/low)
+
+### Dashboard
+
+- [ ] **DASH-01**: User can view 4 metric cards: total feedback count, average rating, positive rate (4-5 stars), negative rate (1-2 stars)
+- [ ] **DASH-02**: User can view a time-series trend chart showing feedback volume and average rating over the past 90 days
+- [ ] **DASH-03**: User can view distribution charts breaking down feedback by issue type, by city, by route, and by time-of-day
+- [ ] **DASH-04**: User can view a Top Issues preview (top 5 issues by Impact Score) linking to the full AI Insight page
+
+### AI Enrichment
+
+- [ ] **AIEN-01**: Batch classification script processes all feedback without AIEnrichment records and writes results to AIEnrichment table (issue_type, sentiment, severity, vehicle_area)
+- [ ] **AIEN-02**: Classification uses Claude API (claude-sonnet-4-6) with structured output; all AI calls encapsulated in `src/lib/ai.ts`
+- [ ] **AIEN-03**: Impact Score computed per issue type: frequency × severity_weight × negative_ratio (safety=3, functional=2, experience=1)
+
+### AI Insight
+
+- [ ] **INSG-01**: User can view Top Issues list ranked by Impact Score, showing issue type, count, impact score, and severity badge
+- [ ] **INSG-02**: User can trigger on-demand AI analysis that generates: structured summary per top issue (with typical passenger quotes) + product recommendations — both in a single Claude call
+- [ ] **INSG-03**: Each generated analysis is saved as an InsightSnapshot (timestamp + top issues + impact scores + summary + suggestions)
+- [ ] **INSG-04**: User can view history of past InsightSnapshots and load a previous one
+
+### Deployment
+
+- [ ] **DEPL-01**: App deploys to Vercel with Neon DB connection via environment variables; all pages load without errors in production
+
+## v2 Requirements
+
+### Operations
+
+- **OPS-01**: User can change feedback status (pending → reviewing → resolved → ignored) with UI interaction
+- **OPS-02**: User can assign feedback items to team members
+- **OPS-03**: Batch operations on filtered feedback set (bulk status change)
+
+### Analytics
+
+- **ANLX-01**: Dashboard ↔ Feedback List filter sync (click a chart segment → list filters to match)
+- **ANLX-02**: Multi-period Insight comparison view (this week vs last week Top Issues delta)
+- **ANLX-03**: Export filtered feedback to CSV
+
+### Integrations
+
+- **INTG-01**: Real-time multi-channel ingestion (social media monitoring, gov platform API)
+- **INTG-02**: Automated re-classification when AI model version changes
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| User authentication / login | Internal tool — open access by design |
+| Feedback reply / ticketing | Analysis platform scope only; ticketing is a separate product |
+| Regulatory compliance reporting | Enterprise compliance system responsibility, not analytics tool |
+| Real-time AI classification per request | Offline batch only — avoids latency (30s+ for 100 items) and controls cost |
+| Dashboard ↔ List filter sync | v1 complexity control; each module independently usable |
+| Mobile app | Web-first internal tool |
+| SOS / real-time safety alerts | Real-time monitoring is a separate system for safety officers |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| INFRA-01 | Phase 1 | Pending |
+| INFRA-02 | Phase 1 | Pending |
+| INFRA-03 | Phase 1 | Pending |
+| INFRA-04 | Phase 1 | Pending |
+| INFRA-05 | Phase 1 | Pending |
+| LIST-01 | Phase 2 | Pending |
+| LIST-02 | Phase 2 | Pending |
+| LIST-03 | Phase 2 | Pending |
+| LIST-04 | Phase 2 | Pending |
+| LIST-05 | Phase 2 | Pending |
+| DASH-01 | Phase 3 | Pending |
+| DASH-02 | Phase 3 | Pending |
+| DASH-03 | Phase 3 | Pending |
+| DASH-04 | Phase 3 | Pending |
+| AIEN-01 | Phase 4 | Pending |
+| AIEN-02 | Phase 4 | Pending |
+| AIEN-03 | Phase 4 | Pending |
+| INSG-01 | Phase 4 | Pending |
+| INSG-02 | Phase 4 | Pending |
+| INSG-03 | Phase 4 | Pending |
+| INSG-04 | Phase 4 | Pending |
+| DEPL-01 | Phase 4 | Pending |
+
+**Coverage:**
+- v1 requirements: 22 total
+- Mapped to phases: 22
+- Unmapped: 0 ✓
+
+---
+*Requirements defined: 2026-04-17*
+*Last updated: 2026-04-17 after initial definition*
