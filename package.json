@@ -10,7 +10,8 @@
     "seed:texts": "tsx prisma/generate-feedback-texts.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "classify": "tsx scripts/classify.ts"
+    "classify": "tsx scripts/classify.ts",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.90.0",
