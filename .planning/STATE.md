@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 01-03-PLAN.md (constants + vitest parity tests)
-last_updated: "2026-04-17T03:38:29.424Z"
+status: verifying
+stopped_at: Completed 01-05-PLAN.md (seed script — 150 Feedback + 150 AIEnrichment in Neon)
+last_updated: "2026-04-17T04:16:00.756Z"
 last_activity: 2026-04-17
 progress:
   total_phases: 4
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 5
-  completed_plans: 4
+  completed_plans: 5
   percent: 0
 ---
 
@@ -26,8 +26,8 @@ See: .planning/PROJECT.md (updated 2026-04-17)
 ## Current Position
 
 Phase: 01 (foundation-seed-data) — EXECUTING
-Plan: 4 of 5
-Status: Ready to execute
+Plan: 5 of 5
+Status: Phase complete — ready for verification
 Last activity: 2026-04-17
 
 Progress: [░░░░░░░░░░] 0%
@@ -55,6 +55,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01-foundation-seed-data P01 | 10min | 3 tasks | 37 files |
 | Phase 01-foundation-seed-data P02 | 6min | 2 tasks | 5 files |
 | Phase 01-foundation-seed-data P03 | 3min | 2 tasks | 5 files |
+| Phase 01-foundation-seed-data P05 | 18min | 2 tasks tasks | 7 files files |
 
 ## Accumulated Context
 
@@ -77,6 +78,11 @@ Recent decisions affecting current work:
 - [Phase 01-foundation-seed-data]: getLabel() returns raw value on miss (fail-soft) — never throws, never undefined; UI survives future DB enum additions
 - [Phase 01-foundation-seed-data]: Vitest (not Jest) as test runner — ESM-native, zero Next.js integration friction; src/**/*.test.ts pattern
 - [Phase 01-foundation-seed-data]: SEVERITY_WEIGHTS encodes Impact Score formula as data (critical=3, high=3, medium=2, low=1) — no magic numbers in Insight code
+- [Phase 01-foundation-seed-data]: Use @prisma/adapter-pg (not adapter-neon serverless HTTP) — seed script runs as Node; Vercel Next.js API routes also run Node; pg pool is correct both places
+- [Phase 01-foundation-seed-data]: Idempotent seed via deleteMany + createMany in a single $transaction (not upsert) — simpler semantics for 150 rows, cheap deletion
+- [Phase 01-foundation-seed-data]: uuid v5 with hardcoded NAMESPACE keyed on slotId — locks slot→DB-id mapping across reseeds so reruns never trigger duplicate-key errors
+- [Phase 01-foundation-seed-data]: modelVersion='seed-deterministic-v1' for Phase 1 synthetic AIEnrichment rows — Phase 4 real AI batch will overwrite; version string makes pre/post-AI data trivially distinguishable
+- [Phase 01-foundation-seed-data]: Belt-and-suspenders §4.8 guards in buildEnrichment — Plan 04 already enforces; helper re-asserts at row-build time to catch tampered fixtures
 
 ### Pending Todos
 
@@ -91,6 +97,6 @@ yet.
 
 ## Session Continuity
 
-Last session: 2026-04-17T03:38:29.421Z
-Stopped at: Completed 01-03-PLAN.md (constants + vitest parity tests)
+Last session: 2026-04-17T04:15:49.597Z
+Stopped at: Completed 01-05-PLAN.md (seed script — 150 Feedback + 150 AIEnrichment in Neon)
 Resume file: None
