@@ -15,11 +15,11 @@
 
 ### Feedback List
 
-- [ ] **LIST-01**: User can view paginated list of feedback entries (20 per page) with AI tags (issue type, severity, sentiment) visible inline without opening detail
-- [ ] **LIST-02**: User can filter feedback by rating (1-5 stars), date range, city, route, channel, issue type, and severity — filters are composable
+- [x] **LIST-01**: User can view paginated list of feedback entries (20 per page) with AI tags (issue type, severity, sentiment) visible inline without opening detail
+- [x] **LIST-02**: User can filter feedback by rating (1-5 stars), date range, city, route, channel, issue type, and severity — filters are composable
 - [ ] **LIST-03**: User can open a detail drawer showing full feedback text, all AI enrichment tags, and metadata (trip route, timestamp, source)
 - [ ] **LIST-04**: User can see total count and active filters displayed clearly; can reset all filters in one action
-- [ ] **LIST-05**: User can sort the feedback list by time (newest/oldest) and by rating (high/low)
+- [x] **LIST-05**: User can sort the feedback list by time (newest/oldest) and by rating (high/low)
 
 ### Dashboard
 
@@ -85,11 +85,11 @@
 | INFRA-03 | Phase 1 | Complete |
 | INFRA-04 | Phase 1 | Complete |
 | INFRA-05 | Phase 1 | Complete |
-| LIST-01 | Phase 2 | Pending |
-| LIST-02 | Phase 2 | Pending |
+| LIST-01 | Phase 2 | Complete |
+| LIST-02 | Phase 2 | Complete |
 | LIST-03 | Phase 2 | Pending |
 | LIST-04 | Phase 2 | Pending |
-| LIST-05 | Phase 2 | Pending |
+| LIST-05 | Phase 2 | Complete |
 | DASH-01 | Phase 3 | Pending |
 | DASH-02 | Phase 3 | Pending |
 | DASH-03 | Phase 3 | Pending |

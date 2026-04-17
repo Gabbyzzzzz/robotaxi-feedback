@@ -43,7 +43,7 @@ From empty repo to a deployed internal AI triage tool in four phases. Phase 1 la
   3. Clicking a row opens a detail drawer showing the full feedback text, every AI enrichment tag, and metadata (trip route, timestamp, source channel)
   4. User can reset all filters in one click and re-sort the list by time (newest/oldest) or rating (high/low)
 **Plans**: 3 plans
-  - [ ] 02-01-PLAN.md — `/api/feedback` route + shared types + D-14/D-15 badge color update + Vitest suite
+  - [x] 02-01-PLAN.md — `/api/feedback` route + shared types + D-14/D-15 badge color update + Vitest suite
   - [ ] 02-02-PLAN.md — `/feedback` page: filter bar, URL-encoded state, table, pagination, sort, active filter chips
   - [ ] 02-03-PLAN.md — Detail Sheet (every Feedback + AIEnrichment field) + persistent top nav + UAT checkpoint
 **UI hint**: yes
