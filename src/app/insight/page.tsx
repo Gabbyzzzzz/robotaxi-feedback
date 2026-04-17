@@ -4,6 +4,7 @@
  */
 import { Suspense } from "react";
 import { InsightClient } from "./insight-client";
+import { InsightSubNav } from "./insight-sub-nav";
 
 export const metadata = { title: "AI 洞察 · Robotaxi Feedback Platform" };
 export const dynamic = "force-dynamic";
@@ -14,11 +15,9 @@ export default function InsightPage() {
       <header className="border-b border-border">
         <div className="mx-auto max-w-screen-2xl px-6 py-5">
           <h1 className="text-2xl font-semibold tracking-tight">AI 洞察</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Top Issues · 整体摘要 · 产品建议 · 历史快照
-          </p>
         </div>
       </header>
+      <InsightSubNav />
       <Suspense fallback={null}>
         <InsightClient />
       </Suspense>

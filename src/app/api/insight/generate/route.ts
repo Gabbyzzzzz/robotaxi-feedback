@@ -16,17 +16,34 @@ export const runtime = "nodejs";
 
 const TOP_LIMIT = 5;
 
+/**
+ * 简易重试：Neon pooler 冷启动偶发 "Connection terminated unexpectedly"，
+ * 对于幂等读操作做一次重试即可（写操作由 Prisma 独立处理）。
+ */
+async function withDbRetry<T>(op: () => Promise<T>): Promise<T> {
+  try {
+    return await op();
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (/Connection terminated|Connection lost|ECONNRESET/i.test(msg)) {
+      await new Promise((r) => setTimeout(r, 500));
+      return op();
+    }
+    throw err;
+  }
+}
+
 export async function POST(): Promise<NextResponse<InsightGenerateResponse | { error: string }>> {
   try {
     // 1. Top Issues —— 同 /api/dashboard/top-issues，不过 limit 统一为 5
-    const [freq, neg] = await Promise.all([
+    const [freq, neg] = await withDbRetry(() => Promise.all([
       prisma.aIEnrichment.groupBy({ by: ["category"], _count: { _all: true } }),
       prisma.aIEnrichment.groupBy({
         by: ["category"],
         _count: { _all: true },
         where: { feedback: { rating: { in: [1, 2] } } },
       }),
-    ]);
+    ]));
     const negMap = new Map(neg.map((r) => [r.category, r._count._all]));
     const rows: RawGroupedIssue[] = freq.map((r) => ({
       category: r.category,

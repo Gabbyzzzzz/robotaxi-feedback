@@ -19,6 +19,7 @@ import {
   SENTIMENT_BADGE_CLASS,
   getLabel,
 } from "@/lib/constants";
+import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
 import type { FeedbackListItem, FeedbackSortKey } from "@/types/feedback";
 
 type Props = {
@@ -43,10 +44,10 @@ function formatDate(iso: string): string {
   return `${yyyy}-${mm}-${dd}`;
 }
 
-/** 排序图标：当前列激活时显示方向，否则显示中性 ↕ */
 function SortIcon({ active, asc }: { active: boolean; asc: boolean }) {
-  if (!active) return <span className="ml-1 text-muted-foreground/50 text-xs">↕</span>;
-  return <span className="ml-1 text-[#FF6600] text-xs">{asc ? "↑" : "↓"}</span>;
+  if (!active) return <ArrowUpDown className="ml-1.5 h-3.5 w-3.5 text-muted-foreground/60" />;
+  if (asc)     return <ArrowUp   className="ml-1.5 h-3.5 w-3.5 text-[#FF6600]" />;
+  return               <ArrowDown className="ml-1.5 h-3.5 w-3.5 text-[#FF6600]" />;
 }
 
 export function FeedbackTable({ items, loading, onRowClick, sort, onSortChange }: Props) {
@@ -64,10 +65,10 @@ export function FeedbackTable({ items, loading, onRowClick, sort, onSortChange }
         <TableHeader>
           <TableRow>
             <TableHead
-              className="w-[70px] cursor-pointer select-none hover:bg-muted/50"
+              className="w-[70px] cursor-pointer select-none hover:bg-muted/60 group"
               onClick={toggleRating}
             >
-              <span className="flex items-center">
+              <span className="flex items-center font-medium group-hover:text-foreground transition-colors">
                 评分
                 <SortIcon active={ratingActive} asc={ratingAsc} />
               </span>
@@ -76,10 +77,10 @@ export function FeedbackTable({ items, loading, onRowClick, sort, onSortChange }
             <TableHead className="w-[80px]">城市</TableHead>
             <TableHead className="w-[100px]">渠道</TableHead>
             <TableHead
-              className="w-[110px] cursor-pointer select-none hover:bg-muted/50"
+              className="w-[110px] cursor-pointer select-none hover:bg-muted/60 group"
               onClick={toggleDate}
             >
-              <span className="flex items-center">
+              <span className="flex items-center font-medium group-hover:text-foreground transition-colors">
                 日期
                 <SortIcon active={dateActive} asc={dateAsc} />
               </span>

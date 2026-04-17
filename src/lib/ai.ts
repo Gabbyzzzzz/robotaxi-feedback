@@ -263,7 +263,11 @@ const GENERATE_INSIGHT_SYSTEM_PROMPT = `你是 Robotaxi 产品洞察分析师。
    - summary: 2-4 句，解释该问题的典型模式与影响
    - quotes: 从输入引用 2-3 句乘客原声（可轻微精简，但不改变原意）
 3. recommendations: 每条对应一个 addressesCategory，给出可落地的一句产品动作
-严格通过 deliver_insight 工具返回，不要输出任何自然语言。`;
+
+严格通过 deliver_insight 工具返回，不要输出任何自然语言。
+重要约束：
+- perIssue 和 recommendations 必须以 JSON 数组对象直接输出，不要输出为字符串。
+- 任何字段内部的中文引语不要使用英文双引号 " 标注；若需强调，使用中文「」或《》，否则 JSON 会解析失败。`;
 
 const InsightResultSchema = z.object({
   overallSummary: z.string().min(1),
@@ -312,7 +316,80 @@ export async function generateInsight(input: GenerateInsightInput): Promise<Gene
   if (!block || block.type !== "tool_use") {
     throw new Error("No tool_use block in generateInsight response");
   }
-  return InsightResultSchema.parse(block.input);
+
+  // Defensive coercion: Claude tool_use occasionally returns nested arrays as JSON strings
+  // (observed path: perIssue / recommendations). Parse them back before Zod validation.
+  // 见 RESEARCH Pitfall 5-bis：嵌套数组 schema 有概率被模型序列化为字符串。
+  const rawInput = block.input as Record<string, unknown>;
+  const coerced: Record<string, unknown> = { ...rawInput };
+  for (const key of ["perIssue", "recommendations"] as const) {
+    const v = coerced[key];
+    if (typeof v === "string") {
+      // Claude 偶尔把嵌套数组序列化为字符串，且中文值里混入未转义的 "..."。
+      // 先直接 JSON.parse；失败则尝试"未转义的内层引号修复"后重试。
+      const parsed = tryParseJsonWithQuoteRepair(v);
+      if (parsed !== undefined) {
+        coerced[key] = parsed;
+      } else {
+        console.error(`[generateInsight] unable to coerce ${key} from string; first 200 chars:`, v.slice(0, 200));
+      }
+    }
+  }
+  return InsightResultSchema.parse(coerced);
+}
+
+/**
+ * Claude tool_use 有时在中文字符串里混入未转义的 ASCII 双引号，导致 JSON.parse 失败。
+ * 启发式：找到"在字符串值内部 且不是结构分隔符"的裸 "，替换为中文「」。
+ * 失败时返回 undefined，让上层走 Zod 报错。
+ */
+function tryParseJsonWithQuoteRepair(raw: string): unknown {
+  try {
+    return JSON.parse(raw);
+  } catch {
+    // noop — fall through to repair attempt
+  }
+
+  // 修复策略：遍历字符串，跟踪当前是否在字符串字面量内部；
+  // 在字符串内部遇到 " 时，如果它不是结束引号（后面紧跟 , } ] : 或空白+结构符），
+  // 则视为内嵌未转义引号，替换为中文「。再遇到下一个这种引号替换为」。
+  const out: string[] = [];
+  let inString = false;
+  let escape = false;
+  let openBracket = true; // 首个内嵌双引号用 「，下一个用 」，交替
+  for (let i = 0; i < raw.length; i++) {
+    const c = raw[i];
+    if (!inString) {
+      out.push(c);
+      if (c === '"') inString = true;
+      continue;
+    }
+    // inString = true
+    if (escape) { out.push(c); escape = false; continue; }
+    if (c === "\\") { out.push(c); escape = true; continue; }
+    if (c === '"') {
+      // 向后找下一个非空白字符，如果是结构符（, } ] :）则认为是字符串结束
+      let j = i + 1;
+      while (j < raw.length && /\s/.test(raw[j])) j++;
+      const next = raw[j];
+      if (next === "," || next === "}" || next === "]" || next === ":" || next === undefined) {
+        out.push('"');
+        inString = false;
+      } else {
+        // 未转义的内嵌双引号：替换为中文「」交替
+        out.push(openBracket ? "「" : "」");
+        openBracket = !openBracket;
+      }
+      continue;
+    }
+    out.push(c);
+  }
+
+  try {
+    return JSON.parse(out.join(""));
+  } catch {
+    return undefined;
+  }
 }
 
 /**
