@@ -2,6 +2,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
+import type { TopIssueItem } from "@/types/dashboard";
+import type { Category } from "@prisma/client";
 
 if (!process.env.ANTHROPIC_API_KEY) {
   // Only warn — allow `npm run build` to succeed without the key set
@@ -214,4 +216,138 @@ export async function classifyMissing(
   }
 
   return { processed };
+}
+
+// ─── generateInsight ──────────────────────────────────────────────────────────
+
+const GENERATE_INSIGHT_TOOL = {
+  name: "deliver_insight",
+  description: "输出 Top Issues 的整体摘要、逐项分析与产品建议。",
+  input_schema: {
+    type: "object" as const,
+    properties: {
+      overallSummary: { type: "string", description: "2-3 句整体摘要" },
+      perIssue: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            category: { type: "string" },
+            summary:  { type: "string", description: "该问题的 2-4 句专项摘要" },
+            quotes:   { type: "array", items: { type: "string" }, minItems: 2, maxItems: 3 },
+          },
+          required: ["category", "summary", "quotes"] as string[],
+        },
+      },
+      recommendations: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            addressesCategory: { type: "string" },
+            text: { type: "string", description: "一句可落地的产品动作" },
+          },
+          required: ["addressesCategory", "text"] as string[],
+        },
+      },
+    },
+    required: ["overallSummary", "perIssue", "recommendations"] as string[],
+  },
+};
+
+const GENERATE_INSIGHT_SYSTEM_PROMPT = `你是 Robotaxi 产品洞察分析师。
+根据 Top Issues（已按 Impact Score 排序）和每个 issue 的乘客原声，产出：
+1. overallSummary: 2-3 句，概括本期反馈的大局（最严重的问题是什么、情绪趋势）
+2. perIssue 每项包含：
+   - category: 问题枚举值（严格使用输入的 category 字符串）
+   - summary: 2-4 句，解释该问题的典型模式与影响
+   - quotes: 从输入引用 2-3 句乘客原声（可轻微精简，但不改变原意）
+3. recommendations: 每条对应一个 addressesCategory，给出可落地的一句产品动作
+严格通过 deliver_insight 工具返回，不要输出任何自然语言。`;
+
+const InsightResultSchema = z.object({
+  overallSummary: z.string().min(1),
+  perIssue: z.array(z.object({
+    category: z.string(),
+    summary: z.string(),
+    quotes: z.array(z.string()).min(1).max(5),  // allow 1..5 defensively; prompt asks for 2-3
+  })),
+  recommendations: z.array(z.object({
+    addressesCategory: z.string(),
+    text: z.string(),
+  })),
+});
+
+export interface GenerateInsightInput {
+  topIssues: TopIssueItem[];
+  quotesByCategory: Record<string, string[]>;  // Category enum value → 5-8 passenger feedback strings
+}
+export type GenerateInsightResult = z.infer<typeof InsightResultSchema>;
+
+function renderGeneratePrompt(input: GenerateInsightInput): string {
+  const lines: string[] = [];
+  lines.push("【Top Issues（按 Impact Score 排序）】");
+  for (const t of input.topIssues) {
+    lines.push(`- category=${t.category}（${t.categoryLabel}） 频次=${t.frequency} 负评=${t.negativeCount} impactScore=${t.impactScore}`);
+  }
+  lines.push("");
+  lines.push("【各 category 乘客原声样本】");
+  for (const [cat, quotes] of Object.entries(input.quotesByCategory)) {
+    lines.push(`# ${cat}`);
+    for (const q of quotes) lines.push(`  · ${q}`);
+  }
+  return lines.join("\n");
+}
+
+export async function generateInsight(input: GenerateInsightInput): Promise<GenerateInsightResult> {
+  const msg = await anthropic.messages.create({
+    model: MODEL,
+    max_tokens: 4000,
+    tools: [GENERATE_INSIGHT_TOOL],
+    tool_choice: { type: "tool", name: "deliver_insight" },
+    system: GENERATE_INSIGHT_SYSTEM_PROMPT,
+    messages: [{ role: "user", content: renderGeneratePrompt(input) }],
+  });
+  const block = msg.content.find((b) => b.type === "tool_use");
+  if (!block || block.type !== "tool_use") {
+    throw new Error("No tool_use block in generateInsight response");
+  }
+  return InsightResultSchema.parse(block.input);
+}
+
+/**
+ * 给每个 category 抽样 5-8 条乘客反馈原声。
+ * 优先选负评 (rating<=2)；不足再补中性 (rating=3)。
+ */
+export async function sampleQuotesByCategory(
+  categories: Category[],
+  perCategory = 6,
+): Promise<Record<string, string[]>> {
+  const out: Record<string, string[]> = {};
+  for (const cat of categories) {
+    const negRows = await prisma.feedback.findMany({
+      where: {
+        rating: { in: [1, 2] },
+        enrichment: { category: cat },
+      },
+      select: { feedbackText: true },
+      take: perCategory,
+      orderBy: { tripDate: "desc" },
+    });
+    let quotes = negRows.map((r) => r.feedbackText);
+    if (quotes.length < perCategory) {
+      const more = await prisma.feedback.findMany({
+        where: {
+          rating: 3,
+          enrichment: { category: cat },
+        },
+        select: { feedbackText: true },
+        take: perCategory - quotes.length,
+        orderBy: { tripDate: "desc" },
+      });
+      quotes = quotes.concat(more.map((r) => r.feedbackText));
+    }
+    out[cat] = quotes;
+  }
+  return out;
 }
