@@ -215,6 +215,31 @@ export function getLabel<K extends string | number>(
 // 完整枚举值列表（供测试与筛选 UI 使用）
 // ============================================================
 
+// ============================================================
+// Category → Impact Score 组别映射 (AIEN-03)
+// 业务分组来源: docs/BUSINESS-UNDERSTANDING.md §5.3
+// safety=3 (系统/安全), functional=2 (核心功能), experience=1 (体验)
+// ============================================================
+
+export type CategoryGroup = "safety" | "functional" | "experience";
+
+export const CATEGORY_GROUP: Record<Category, CategoryGroup> = {
+  system_issue:      "safety",
+  trust_safety:      "safety",
+  driving_comfort:   "functional",
+  pickup_experience: "functional",
+  route_planning:    "functional",
+  cabin_environment: "experience",
+  positive_general:  "experience",
+  other:             "experience",
+};
+
+export const CATEGORY_GROUP_WEIGHTS: Record<CategoryGroup, number> = {
+  safety: 3,
+  functional: 2,
+  experience: 1,
+};
+
 export const ALL_CATEGORY_VALUES = Object.keys(CATEGORY_LABELS) as Category[];
 export const ALL_SENTIMENT_VALUES = Object.keys(SENTIMENT_LABELS) as Sentiment[];
 export const ALL_SEVERITY_VALUES = Object.keys(SEVERITY_LABELS) as Severity[];
