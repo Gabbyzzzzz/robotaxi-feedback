@@ -260,48 +260,153 @@ function computeEdgeTags(slot: Slot): EdgeTag[] {
   return tags;
 }
 
+function assignCategoriesToRatings(ratingPool: Rating[]): Category[] {
+  // 约束：positive_general 只能给 rating 4-5；system_issue 只能给 rating 1-2。
+  // 策略：先把"受限"类别优先分到各自允许的 rating 槽位（按池中位置分散），
+  // 再把剩余"自由"类别按加权随机填充。返回与 ratingPool 一一对应的 category 数组。
+  const result: Array<Category | null> = new Array(ratingPool.length).fill(null);
+  const catQuota: Record<Category, number> = { ...CATEGORY_COUNTS };
+
+  // 受限类别 → 允许的 rating 集合
+  const restricted: Array<{ cat: Category; allowed: Set<Rating> }> = [
+    { cat: "positive_general", allowed: new Set<Rating>([4, 5]) },
+    { cat: "system_issue", allowed: new Set<Rating>([1, 2]) },
+  ];
+
+  // 收集每个 rating 的索引位置并做确定性洗牌
+  const idxByRating: Record<number, number[]> = {};
+  ratingPool.forEach((r, i) => {
+    (idxByRating[r] ??= []).push(i);
+  });
+  for (const k of Object.keys(idxByRating)) {
+    idxByRating[Number(k)] = shuffle(idxByRating[Number(k)]);
+  }
+
+  // 1) 先满足受限类别
+  for (const { cat, allowed } of restricted) {
+    let need = catQuota[cat];
+    // 按允许的 rating（顺序遍历）抽取索引
+    const allowedRatings = Array.from(allowed);
+    let ri = 0;
+    while (need > 0) {
+      const rating = allowedRatings[ri % allowedRatings.length];
+      const bucket = idxByRating[rating];
+      // 找出该 rating 下首个未分配的位置
+      const idxPos = bucket.findIndex((i) => result[i] === null);
+      if (idxPos < 0) {
+        ri++;
+        // 所有允许 rating 都没剩余槽位（不应发生，受限总数 <= allowed 总和）
+        if (ri > allowedRatings.length * 2) {
+          throw new Error(
+            `受限类别 ${cat} 无法全部分配：need=${need}`
+          );
+        }
+        continue;
+      }
+      const slotIdx = bucket[idxPos];
+      result[slotIdx] = cat;
+      catQuota[cat] -= 1;
+      need -= 1;
+      ri++;
+    }
+  }
+
+  // 2) 再填充自由类别
+  const freeCats: Category[] = [
+    "driving_comfort",
+    "pickup_experience",
+    "route_planning",
+    "trust_safety",
+    "cabin_environment",
+    "other",
+  ];
+  for (let i = 0; i < ratingPool.length; i++) {
+    if (result[i] !== null) continue;
+    const rating = ratingPool[i];
+    // 自由类别对 rating 无硬约束
+    const picked = pickWithBias(
+      catQuota,
+      freeCats.filter((c) => catQuota[c] > 0)
+    );
+    if (!picked) {
+      // 极端情况下，剩余只剩"受限"类别但又不允许 — 不应发生，留作保险
+      throw new Error(
+        `槽位 ${i} 无可分配 category（rating=${rating}），剩余配额=${JSON.stringify(catQuota)}`
+      );
+    }
+    result[i] = picked;
+    catQuota[picked] -= 1;
+  }
+
+  return result as Category[];
+}
+
+function assignChannelsToRatings(ratingPool: Rating[]): Channel[] {
+  // 约束：gov_complaint 仅允许 rating 1-2（§4.8）。
+  // 策略：先把 gov_complaint 配额全部放入 rating 1-2 的槽位，再把其余渠道按加权
+  // 随机填充剩余位置。返回与 ratingPool 一一对应的 channel 数组。
+  const result: Array<Channel | null> = new Array(ratingPool.length).fill(null);
+  const chanQuota: Record<Channel, number> = { ...CHANNEL_COUNTS };
+
+  // 收集 rating 1-2 的索引并洗牌
+  const lowRatingIdx = shuffle(
+    ratingPool
+      .map((r, i) => (r <= 2 ? i : -1))
+      .filter((i) => i >= 0)
+  );
+
+  // 1) gov_complaint 优先分到 rating 1-2
+  let gov = chanQuota.gov_complaint;
+  let cursor = 0;
+  while (gov > 0 && cursor < lowRatingIdx.length) {
+    result[lowRatingIdx[cursor++]] = "gov_complaint";
+    chanQuota.gov_complaint -= 1;
+    gov -= 1;
+  }
+  if (gov > 0) {
+    throw new Error(`gov_complaint 未分配完：剩 ${gov}`);
+  }
+
+  // 2) 其余槽位按加权随机填充剩余渠道
+  const otherChans: Channel[] = [
+    "app_rating",
+    "customer_service",
+    "social_media",
+  ];
+  for (let i = 0; i < ratingPool.length; i++) {
+    if (result[i] !== null) continue;
+    const picked = pickWithBias(
+      chanQuota,
+      otherChans.filter((c) => chanQuota[c] > 0)
+    );
+    if (!picked) throw new Error(`槽位 ${i} 无可分配 channel`);
+    result[i] = picked;
+    chanQuota[picked] -= 1;
+  }
+
+  return result as Channel[];
+}
+
 function buildDistributionPlan(): Slot[] {
   // 1. 先生成评分池并洗牌
   const ratingPool = buildRatingPool();
 
-  // 2. 初始化剩余配额（可变拷贝）
-  const catQuota: Record<Category, number> = { ...CATEGORY_COUNTS };
+  // 2. 预分配 category / channel 到每个 rating 槽位（满足 §4.8 硬约束）
+  const categoryAssignments = assignCategoriesToRatings(ratingPool);
+  const channelAssignments = assignChannelsToRatings(ratingPool);
+
+  // 3. 初始化剩余配额（可变拷贝）
   const cityQuota: Record<City, number> = { ...CITY_COUNTS };
-  const chanQuota: Record<Channel, number> = { ...CHANNEL_COUNTS };
   const timeQuota: Record<TimeOfDay, number> = { ...TIME_COUNTS };
   const weatherQuota: Record<Weather, number> = { ...WEATHER_COUNTS };
 
   const slots: Slot[] = [];
 
-  // 3. 逐槽分配
+  // 4. 逐槽分配剩余字段
   for (let i = 0; i < TOTAL; i++) {
     const rating = ratingPool[i];
-
-    // category：根据 rating 过滤，满足 §4.8 硬约束
-    const allowedCats = categoryAllowedForRating(rating);
-    const category = pickWithBias(catQuota, allowedCats);
-    if (!category) {
-      throw new Error(`槽位 ${i} 无可分配 category（rating=${rating}）`);
-    }
-    catQuota[category] -= 1;
-
-    // channel：gov_complaint 仅允许 rating 1-2（§4.8）
-    const allowedChans: Channel[] =
-      rating <= 2
-        ? ["app_rating", "customer_service", "social_media", "gov_complaint"]
-        : ["app_rating", "customer_service", "social_media"];
-    let channel = pickWithBias(chanQuota, allowedChans);
-    if (!channel) {
-      // 回退：强行取剩余最大渠道
-      channel = pickWithBias(chanQuota, [
-        "app_rating",
-        "customer_service",
-        "social_media",
-        "gov_complaint",
-      ]);
-      if (!channel) throw new Error(`槽位 ${i} 无可分配 channel`);
-    }
-    chanQuota[channel] -= 1;
+    const category = categoryAssignments[i];
+    const channel = channelAssignments[i];
 
     // city、timeOfDay、weather：按剩余配额加权抽样
     const city = pickWithBias(cityQuota, Object.keys(cityQuota) as City[]);
