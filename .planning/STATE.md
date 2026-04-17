@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-feedback-list-02 PLAN.md
-last_updated: "2026-04-17T06:46:42.180Z"
+stopped_at: Completed 03-dashboard-impact-score-01 PLAN.md
+last_updated: "2026-04-17T09:45:24.259Z"
 last_activity: 2026-04-17
 progress:
   total_phases: 4
-  completed_phases: 1
-  total_plans: 8
-  completed_plans: 7
+  completed_phases: 2
+  total_plans: 10
+  completed_plans: 9
   percent: 0
 ---
 
@@ -21,12 +21,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-17)
 
 **Core value:** AI-powered feedback triage that tells ops and PMs exactly which Robotaxi system problems to fix next — without manual review of individual feedback entries.
-**Current focus:** Phase 02 — feedback-list
+**Current focus:** Phase 03 — dashboard-impact-score
 
 ## Current Position
 
-Phase: 02 (feedback-list) — EXECUTING
-Plan: 3 of 3
+Phase: 03 (dashboard-impact-score) — EXECUTING
+Plan: 2 of 2
 Status: Ready to execute
 Last activity: 2026-04-17
 
@@ -58,6 +58,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 01-foundation-seed-data P05 | 18min | 2 tasks tasks | 7 files files |
 | Phase 02-feedback-list P01 | 4min | 2 tasks | 5 files |
 | Phase 02-feedback-list P02 | 10min | 2 tasks | 9 files |
+| Phase 03-dashboard-impact-score P01 | 3min | 3 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -91,6 +92,8 @@ Recent decisions affecting current work:
 - [Phase 02-feedback-list]: base-ui Select onValueChange passes null — null-guard required in all single-select handlers
 - [Phase 02-feedback-list]: base-ui PopoverTrigger has no asChild prop — style trigger with className directly
 - [Phase 02-feedback-list]: URL serialization omits defaults to keep URLs clean; buildQueryString always explicit for API debugging
+- [Phase 03-dashboard-impact-score]: CATEGORY_GROUP_WEIGHTS separate from SEVERITY_WEIGHTS: group-keyed (safety/functional/experience) vs per-row severity (critical/high/medium/low)
+- [Phase 03-dashboard-impact-score]: 90-day trend uses JS-side bucketing over prisma.feedback.findMany — avoids $queryRaw and Neon pooler SQL mode constraints; trivially cheap at 150 rows
 
 ### Pending Todos
 
@@ -105,6 +108,6 @@ yet.
 
 ## Session Continuity
 
-Last session: 2026-04-17T06:46:42.177Z
-Stopped at: Completed 02-feedback-list-02 PLAN.md
+Last session: 2026-04-17T09:45:24.256Z
+Stopped at: Completed 03-dashboard-impact-score-01 PLAN.md
 Resume file: None

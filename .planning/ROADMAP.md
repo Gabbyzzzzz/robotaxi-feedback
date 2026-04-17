@@ -58,7 +58,7 @@ From empty repo to a deployed internal AI triage tool in four phases. Phase 1 la
   3. User can view a Top Issues preview (top 5 by Impact Score) where Impact Score follows `frequency × severity_weight × negative_ratio` with safety=3, functional=2, experience=1
   4. Clicking the Top Issues preview navigates the user to the full AI Insight page
 **Plans**: 2 plans
-  - [ ] 03-01-PLAN.md — CATEGORY_GROUP mapping + computeImpactScore helper + /api/dashboard/{metrics,trend,distributions,top-issues} routes
+  - [x] 03-01-PLAN.md — CATEGORY_GROUP mapping + computeImpactScore helper + /api/dashboard/{metrics,trend,distributions,top-issues} routes
   - [ ] 03-02-PLAN.md — Dashboard UI: MetricCards + TrendChart + DistributionCharts + TopIssuesPreview on / (Recharts + shadcn Card, DiDi orange accent)
 **UI hint**: yes
 
@@ -84,5 +84,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation & Seed Data | 5/5 | Complete | 2026-04-17 |
 | 2. Feedback List | 2/3 | In Progress|  |
-| 3. Dashboard & Impact Score | 0/2 | Not started | - |
+| 3. Dashboard & Impact Score | 1/2 | In Progress|  |
 | 4. AI Insight & Deployment | 0/TBD | Not started | - |
