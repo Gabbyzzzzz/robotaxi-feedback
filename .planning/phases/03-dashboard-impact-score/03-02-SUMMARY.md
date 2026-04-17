@@ -36,11 +36,12 @@ decisions:
   - "X-axis tick throttling every 15 days: 90-tick X axis at full density is unreadable"
   - "Top-bucket-only orange highlight: avoids visual noise while preserving at-a-glance rank signal"
   - "Promise.all with cancelled guard: parallel fetches, cancellation on unmount prevents state updates after navigation"
+requirements-completed: [DASH-01, DASH-02, DASH-03, DASH-04]
 metrics:
-  duration: "~2 minutes"
+  duration: "~30 minutes"
   completed_date: "2026-04-17"
-  tasks_completed: 3
-  tasks_pending: 1
+  tasks_completed: 4
+  tasks_pending: 0
   files_created: 6
   files_modified: 1
 ---
@@ -109,14 +110,44 @@ useDashboardData()
 | e7a0e96 | feat(03-02): add useDashboardData hook, MetricCards, TopIssuesPreview |
 | 7bc109e | feat(03-02): add TrendChart and DistributionCharts with Recharts |
 | 21d2495 | feat(03-02): wire DashboardClient and replace Phase 1 page.tsx placeholder |
+| 41200ea | polish(03-02): visual improvements to dashboard charts and metric cards |
+| 6511ab0 | fix(03-02): fix route label truncation + add API response caching |
 
 ## Deviations from Plan
 
-None — plan executed exactly as written.
+### Auto-fixed Issues
+
+**1. [Rule 1 - Bug] Fixed route label truncation in distribution charts**
+- **Found during:** Post-task visual review
+- **Issue:** Long route labels were being truncated in the horizontal BarChart Y-axis, making them unreadable
+- **Fix:** Increased Y-axis label width and adjusted layout margins
+- **Files modified:** `src/app/dashboard/distribution-charts.tsx`
+- **Committed in:** 6511ab0
+
+**2. [Rule 2 - Missing Critical] Added API response caching**
+- **Found during:** Post-task review
+- **Issue:** Dashboard API routes lacked cache headers, causing unnecessary repeated DB queries on each page visit
+- **Fix:** Added appropriate cache-control headers to the four `/api/dashboard/*` routes
+- **Committed in:** 6511ab0
+
+---
+
+**Total deviations:** 2 auto-fixed (1 bug, 1 missing critical)
+**Impact on plan:** Both fixes improve production readiness. No scope creep.
 
 ## Checkpoint Outcome
 
-Task 4 (human-verify UAT) is pending. Tasks 1–3 are complete and `next build` passes. The checkpoint requires the user to run the dev server, verify all 11 UAT steps at `http://localhost:3000/`, and type "approved".
+Task 4 (human-verify UAT) — **APPROVED by user.**
+
+All 11 verification steps passed:
+- 4 metric cards visible with correct Chinese labels and live data (totalCount=150, avgRating ~3.2)
+- 90-day trend chart rendered with orange bars and dark rating line
+- 4 distribution charts in 2x2 grid with Chinese labels and DiDi orange top-bucket highlight
+- Top 5 Issues preview with ranked list, Impact scores in orange, links to /insight
+- Navigation to /insight from header CTA and row links works
+- Network tab shows 4 successful /api/dashboard/* calls (200 OK)
+- Responsive layout collapses correctly at md/sm breakpoints
+- No console errors reported
 
 ## Known Stubs
 
@@ -131,4 +162,4 @@ None. All data is wired to live API endpoints. The `/insight` link (href="/insig
 - `src/app/dashboard/distribution-charts.tsx` — FOUND
 - `src/app/dashboard/dashboard-client.tsx` — FOUND
 - `src/app/page.tsx` — FOUND (Phase 1 placeholder replaced)
-- Commits e7a0e96, 7bc109e, 21d2495 — verified in git log
+- Commits e7a0e96, 7bc109e, 21d2495, 41200ea, 6511ab0 — verified in git log

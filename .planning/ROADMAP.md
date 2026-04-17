@@ -12,7 +12,7 @@ From empty repo to a deployed internal AI triage tool in four phases. Phase 1 la
 
 - [ ] **Phase 1: Foundation & Seed Data** - Prisma schema, Neon connection, 150-entry seed with enrichment, i18n constants
 - [ ] **Phase 2: Feedback List** - Paginated list with multi-dim filtering, sorting, and detail drawer
-- [ ] **Phase 3: Dashboard & Impact Score** - Metric cards, trend/distribution charts, Top Issues preview
+- [x] **Phase 3: Dashboard & Impact Score** - Metric cards, trend/distribution charts, Top Issues preview (completed 2026-04-17)
 - [ ] **Phase 4: AI Insight & Deployment** - Batch classification pipeline, Insight page with snapshots, Vercel ship
 
 ## Phase Details
@@ -84,5 +84,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation & Seed Data | 5/5 | Complete | 2026-04-17 |
 | 2. Feedback List | 2/3 | In Progress|  |
-| 3. Dashboard & Impact Score | 1/2 | In Progress|  |
+| 3. Dashboard & Impact Score | 2/2 | Complete   | 2026-04-17 |
 | 4. AI Insight & Deployment | 0/TBD | Not started | - |
