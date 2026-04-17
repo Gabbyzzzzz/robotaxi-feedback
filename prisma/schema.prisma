@@ -1,0 +1,145 @@
+// Prisma schema for Robotaxi 乘客反馈管理平台
+// 严格遵循 docs/DATA-SCHEMA.md §2.1 / §2.2 / §2.3 字段定义；枚举取值见 §3。
+// D-03: 使用 Prisma 原生 enum（生成 Postgres ENUM 类型）。
+// D-04: 字段完全对齐 DATA-SCHEMA.md，不做简化。
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Prisma 7 将连接 URL 的配置迁移到了 prisma.config.ts（见仓库根目录）。
+// Schema 文件中仅保留 provider；运行时通过 PrismaPg adapter + DATABASE_URL 注入。
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================
+// Enums (DATA-SCHEMA.md §3)
+// ============================================================
+
+enum FeedbackSource {
+  app_rating
+  gov_complaint
+  social_media
+  customer_service
+}
+
+enum TimeOfDay {
+  morning_peak
+  daytime
+  evening_peak
+  night
+}
+
+enum Weather {
+  sunny
+  cloudy
+  rainy
+  foggy
+}
+
+enum FeedbackStatus {
+  pending
+  reviewing
+  resolved
+  ignored
+}
+
+enum Category {
+  pickup_experience
+  driving_comfort
+  route_planning
+  system_issue
+  cabin_environment
+  trust_safety
+  positive_general
+  other
+}
+
+enum Sentiment {
+  positive
+  neutral
+  negative
+}
+
+enum Severity {
+  low
+  medium
+  high
+  critical
+}
+
+// ============================================================
+// Feedback — 数据层：原始反馈 (DATA-SCHEMA.md §2.1)
+// ============================================================
+
+model Feedback {
+  id             String         @id @default(uuid())
+  passengerId    String         @map("passenger_id")
+  tripId         String         @map("trip_id")
+  vehicleId      String         @map("vehicle_id")
+  city           String
+  route          String
+  rating         Int // 1-5
+  feedbackText   String         @map("feedback_text") @db.Text
+  feedbackSource FeedbackSource @map("feedback_source")
+  tripDate       DateTime       @map("trip_date")
+  tripDuration   Int            @map("trip_duration") // 分钟
+  tripDistance   Float          @map("trip_distance") // 公里
+  timeOfDay      TimeOfDay      @map("time_of_day")
+  weather        Weather
+  isFirstRide    Boolean        @map("is_first_ride")
+  createdAt      DateTime       @default(now()) @map("created_at")
+  status         FeedbackStatus @default(pending)
+
+  enrichment AIEnrichment?
+
+  @@index([city])
+  @@index([rating])
+  @@index([feedbackSource])
+  @@index([tripDate])
+  @@index([createdAt])
+  @@map("feedback")
+}
+
+// ============================================================
+// AIEnrichment — 分析层：AI 标注结果 (DATA-SCHEMA.md §2.2)
+// Feedback 1:1 AIEnrichment（通过 feedbackId 唯一约束实现）
+// ============================================================
+
+model AIEnrichment {
+  id           String    @id @default(uuid())
+  feedbackId   String    @unique @map("feedback_id")
+  category     Category
+  sentiment    Sentiment
+  severity     Severity
+  issueTags    String[]  @map("issue_tags")
+  confidence   Float
+  modelVersion String    @map("model_version")
+  processedAt  DateTime  @default(now()) @map("processed_at")
+
+  feedback Feedback @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+
+  @@index([category])
+  @@index([severity])
+  @@index([sentiment])
+  @@map("ai_enrichment")
+}
+
+// ============================================================
+// InsightSnapshot — 决策层：AI 分析快照 (DATA-SCHEMA.md §2.3)
+// 独立表，不通过外键关联 Feedback。
+// ============================================================
+
+model InsightSnapshot {
+  id           String   @id @default(uuid())
+  generatedAt  DateTime @default(now()) @map("generated_at")
+  filterParams Json     @map("filter_params")
+  topIssues    Json     @map("top_issues")
+  summary      String   @db.Text
+  suggestions  String   @db.Text
+  modelVersion String   @map("model_version")
+
+  @@index([generatedAt])
+  @@map("insight_snapshot")
+}
