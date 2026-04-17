@@ -21,23 +21,15 @@ AI-powered feedback triage that tells ops and PMs exactly which Robotaxi system 
 - [x] Feedback detail drawer: full text + AI enrichment tags inline — *Validated in Phase 02: feedback-list*
 - [x] Impact Score formula: frequency × severity_weight × negative_ratio (safety=3, functional=2, experience=1) — *Validated in Phase 03: dashboard-impact-score*
 - [x] Dashboard page: metric cards (total, avg score, positive/negative rate), trend chart, distribution charts, Top Issues preview — *Validated in Phase 03: dashboard-impact-score*
+- [x] AI Insight page: Top Issues ranked by Impact Score, per-issue AI summary + typical quotes — *Validated in Phase 04: ai-insight-deployment*
+- [x] On-demand AI summary generation (single Claude call → summary + per-issue + recommendations) — *Validated in Phase 04: ai-insight-deployment*
+- [x] Product suggestions generated alongside summary (same Claude call) — *Validated in Phase 04: ai-insight-deployment*
+- [x] InsightSnapshot persistence: each generation saves a timestamped snapshot; history viewable — *Validated in Phase 04: ai-insight-deployment*
+- [x] Deployed to Vercel with Neon DB connection — *Validated in Phase 04: ai-insight-deployment*
 
 ### Active
 
-- [ ] Prisma schema for Feedback, AIEnrichment, InsightSnapshot tables
-- [ ] PostgreSQL (Neon) connection via Prisma
-- [ ] Seed script generating 150 realistic Robotaxi feedback entries across 4 cities, 4 channels, with correct score distribution
-- [ ] Offline AI classification batch: issue_type, sentiment, severity, vehicle_area tags stored in AIEnrichment
-- [ ] Feedback List page: paginated list with multi-dimension filtering (score, time, city, route, issue type, severity, channel)
-- [ ] Feedback detail drawer: full text + AI enrichment tags inline
-- [ ] Dashboard page: metric cards (total, avg score, positive/negative rate), trend chart, distribution charts, Top Issues preview
-- [ ] AI Insight page: Top Issues ranked by Impact Score, per-issue AI summary + typical quotes
-- [ ] On-demand AI summary generation over current filtered feedback set
-- [ ] Product suggestions generated alongside summary (same Claude call)
-- [ ] InsightSnapshot persistence: each generation saves a timestamped snapshot; history viewable
-- [ ] Impact Score formula: frequency × severity_weight × negative_ratio (safety=3, functional=2, experience=1)
-- [ ] English-to-Chinese label mapping via constants.ts (no hardcoded Chinese in components)
-- [ ] Deployed to Vercel with Neon DB connection
+_(all requirements validated — milestone v1.0 complete)_
 
 ### Out of Scope
 
@@ -93,4 +85,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-17 after Phase 03: dashboard-impact-score complete*
+*Last updated: 2026-04-17 after Phase 04: ai-insight-deployment complete — milestone v1.0 complete*
