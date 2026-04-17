@@ -18,7 +18,7 @@ export function MetricCards({ metrics, loading }: Props) {
   return (
     <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Dashboard 指标卡">
       {cards.map((c) => (
-        <Card key={c.title} className="shadow-sm">
+        <Card key={c.title} className="shadow-sm bg-orange-50">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">{c.title}</CardTitle>
             <CardDescription className="text-xs">{c.desc}</CardDescription>
