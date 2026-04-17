@@ -26,7 +26,12 @@ From empty repo to a deployed internal AI triage tool in four phases. Phase 1 la
   2. Running the seed script populates the database with exactly 150 Feedback rows whose ratings match the required distribution (5:25% / 4:20% / 3:25% / 2:18% / 1:12%) and whose cities and channels cover the four required values each
   3. Every seeded Feedback row has a matching AIEnrichment row with realistic issue_type, sentiment, severity, and vehicle_area values
   4. Importing from `src/lib/constants.ts` returns Chinese labels for every issue_type, severity, channel, city, and sentiment enum value used in the codebase
-**Plans**: TBD
+**Plans**: 5 plans
+  - [ ] 01-01-PLAN.md — Next.js 15 scaffold + Prisma/Anthropic deps + shadcn/ui + env config
+  - [ ] 01-02-PLAN.md — Prisma schema (3 models, 7 enums) + initial migration + generated client
+  - [ ] 01-03-PLAN.md — Chinese label constants + Vitest parity tests for enum coverage
+  - [ ] 01-04-PLAN.md — 150-slot distribution plan + batched Claude feedback-text generation
+  - [ ] 01-05-PLAN.md — Deterministic seed helpers + idempotent seed.ts writing Feedback + AIEnrichment
 
 ### Phase 2: Feedback List
 **Goal**: An ops user can browse, filter, sort, and inspect any passenger feedback entry with its AI tags inline — end-to-end list and detail experience.
@@ -72,7 +77,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Seed Data | 0/TBD | Not started | - |
+| 1. Foundation & Seed Data | 0/5 | Not started | - |
 | 2. Feedback List | 0/TBD | Not started | - |
 | 3. Dashboard & Impact Score | 0/TBD | Not started | - |
 | 4. AI Insight & Deployment | 0/TBD | Not started | - |
