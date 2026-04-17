@@ -26,12 +26,12 @@
 - [x] **DASH-01**: User can view 4 metric cards: total feedback count, average rating, positive rate (4-5 stars), negative rate (1-2 stars)
 - [x] **DASH-02**: User can view a time-series trend chart showing feedback volume and average rating over the past 90 days
 - [x] **DASH-03**: User can view distribution charts breaking down feedback by issue type, by city, by route, and by time-of-day
-- [ ] **DASH-04**: User can view a Top Issues preview (top 5 issues by Impact Score) linking to the full AI Insight page
+- [x] **DASH-04**: User can view a Top Issues preview (top 5 issues by Impact Score) linking to the full AI Insight page
 
 ### AI Enrichment
 
-- [ ] **AIEN-01**: Batch classification script processes all feedback without AIEnrichment records and writes results to AIEnrichment table (issue_type, sentiment, severity, vehicle_area)
-- [ ] **AIEN-02**: Classification uses Claude API (claude-sonnet-4-6) with structured output; all AI calls encapsulated in `src/lib/ai.ts`
+- [x] **AIEN-01**: Batch classification script processes all feedback without AIEnrichment records and writes results to AIEnrichment table (issue_type, sentiment, severity, vehicle_area)
+- [x] **AIEN-02**: Classification uses Claude API (claude-sonnet-4-6) with structured output; all AI calls encapsulated in `src/lib/ai.ts`
 - [x] **AIEN-03**: Impact Score computed per issue type: frequency × severity_weight × negative_ratio (safety=3, functional=2, experience=1)
 
 ### AI Insight
@@ -93,10 +93,10 @@
 | DASH-01 | Phase 3 | Complete |
 | DASH-02 | Phase 3 | Complete |
 | DASH-03 | Phase 3 | Complete |
-| DASH-04 | Phase 3 | Pending |
+| DASH-04 | Phase 3 | Complete |
 | AIEN-03 | Phase 3 | Complete |
-| AIEN-01 | Phase 4 | Pending |
-| AIEN-02 | Phase 4 | Pending |
+| AIEN-01 | Phase 4 | Complete |
+| AIEN-02 | Phase 4 | Complete |
 | INSG-01 | Phase 4 | Pending |
 | INSG-02 | Phase 4 | Pending |
 | INSG-03 | Phase 4 | Pending |
