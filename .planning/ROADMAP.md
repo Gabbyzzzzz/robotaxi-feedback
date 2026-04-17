@@ -72,7 +72,10 @@ From empty repo to a deployed internal AI triage tool in four phases. Phase 1 la
   3. Clicking "Generate Analysis" produces (in a single Claude call) a per-top-issue summary with typical passenger quotes plus product recommendations, both displayed in the UI
   4. Each generation persists an InsightSnapshot (timestamp + top issues + impact scores + summary + suggestions) and the user can open a list of past snapshots and load any one back into view
   5. The app is reachable on a public Vercel URL, connected to Neon via environment variables, with Dashboard, Feedback List, and AI Insight pages all loading without errors
-**Plans**: TBD
+**Plans**: 3 plans
+  - [ ] 04-01-PLAN.md — Batch AI classification pipeline (classifyBatch + classifyMissing + `npm run classify` CLI + POST /api/admin/classify) → AIEN-01, AIEN-02
+  - [ ] 04-02-PLAN.md — /insight page + APIs (top-issues, generate, snapshots list+detail) with single-call Claude analysis and snapshot history → INSG-01, INSG-02, INSG-03, INSG-04
+  - [ ] 04-03-PLAN.md — Vercel deployment (postinstall prisma generate, env vars, maxDuration=60, prod smoke tests) → DEPL-01
 **UI hint**: yes
 
 ## Progress
@@ -85,4 +88,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation & Seed Data | 5/5 | Complete | 2026-04-17 |
 | 2. Feedback List | 2/3 | In Progress|  |
 | 3. Dashboard & Impact Score | 2/2 | Complete   | 2026-04-17 |
-| 4. AI Insight & Deployment | 0/TBD | Not started | - |
+| 4. AI Insight & Deployment | 0/3 | Not started | - |
