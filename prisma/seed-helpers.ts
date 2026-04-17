@@ -221,6 +221,17 @@ export function buildEnrichment(slot: Slot, feedbackId: string) {
     );
   }
 
+  // §4.8 新增：sentiment → severity 一致性约束（修正 distribution-plan 中可能存在的矛盾组合）
+  // positive → low only; neutral → low|medium; negative → medium|high|critical
+  let severity: Severity = slot.severity;
+  if (slot.sentiment === "positive" && severity !== "low") {
+    severity = "low";
+  } else if (slot.sentiment === "neutral" && (severity === "high" || severity === "critical")) {
+    severity = "medium";
+  } else if (slot.sentiment === "negative" && severity === "low") {
+    severity = "medium";
+  }
+
   const rng = rngFor("e:" + slot.slotId);
   const palette = TAG_PALETTE[slot.category];
   const tagCount = 1 + Math.floor(rng() * 3); // 1-3
@@ -238,7 +249,7 @@ export function buildEnrichment(slot: Slot, feedbackId: string) {
     feedbackId,
     category: slot.category,
     sentiment: slot.sentiment,
-    severity: slot.severity,
+    severity,
     issueTags,
     confidence,
     modelVersion: "seed-deterministic-v1",
