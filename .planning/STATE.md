@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 04-02-PLAN.md
-last_updated: "2026-04-17T11:17:17.354Z"
+status: verifying
+stopped_at: Completed 04-03-PLAN.md — awaiting human-verify checkpoint (Task 4 browser smoke test)
+last_updated: "2026-04-17T11:46:30.638Z"
 last_activity: 2026-04-17
 progress:
   total_phases: 4
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 13
-  completed_plans: 12
+  completed_plans: 13
   percent: 0
 ---
 
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-04-17)
 
 Phase: 04 (ai-insight-deployment) — EXECUTING
 Plan: 3 of 3
-Status: Ready to execute
+Status: Phase complete — ready for verification
 Last activity: 2026-04-17
 
 Progress: [░░░░░░░░░░] 0%
@@ -63,6 +63,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 03-dashboard-impact-score P03-02 | 30min | 4 tasks | 7 files |
 | Phase 04-ai-insight-deployment P01 | 4min | 3 tasks | 5 files |
 | Phase 04-ai-insight-deployment P02 | 5min | 3 tasks | 12 files |
+| Phase 04-ai-insight-deployment P03 | 25min | 3 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -106,6 +107,8 @@ Recent decisions affecting current work:
 - [Phase 04-ai-insight-deployment]: vi.hoisted() required in Vitest to hoist mock factories before class field initializers execute
 - [Phase 04-ai-insight-deployment]: JSON.stringify for summary/suggestions in InsightSnapshot Text columns; JSON.parse on read — avoids schema change, matches existing @db.Text fields
 - [Phase 04-ai-insight-deployment]: LATEST_VALUE sentinel in SnapshotSelect maps to null parent state — avoids string/null confusion in shadcn Select value
+- [Phase 04-ai-insight-deployment]: Remove ANTHROPIC_MODEL from Vercel Production env; use hardcoded fallback in ai.ts to avoid CLI newline/capitalization contamination
+- [Phase 04-ai-insight-deployment]: Document Vercel Hobby plan AI timeout as known limitation; Workaround is upgrade to Pro plan — maxDuration=60 already declared correctly in route files
 
 ### Pending Todos
 
@@ -120,6 +123,6 @@ yet.
 
 ## Session Continuity
 
-Last session: 2026-04-17T11:17:17.351Z
-Stopped at: Completed 04-02-PLAN.md
+Last session: 2026-04-17T11:46:30.635Z
+Stopped at: Completed 04-03-PLAN.md — awaiting human-verify checkpoint (Task 4 browser smoke test)
 Resume file: None

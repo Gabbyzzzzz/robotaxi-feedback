@@ -13,7 +13,7 @@ From empty repo to a deployed internal AI triage tool in four phases. Phase 1 la
 - [ ] **Phase 1: Foundation & Seed Data** - Prisma schema, Neon connection, 150-entry seed with enrichment, i18n constants
 - [ ] **Phase 2: Feedback List** - Paginated list with multi-dim filtering, sorting, and detail drawer
 - [x] **Phase 3: Dashboard & Impact Score** - Metric cards, trend/distribution charts, Top Issues preview (completed 2026-04-17)
-- [ ] **Phase 4: AI Insight & Deployment** - Batch classification pipeline, Insight page with snapshots, Vercel ship
+- [x] **Phase 4: AI Insight & Deployment** - Batch classification pipeline, Insight page with snapshots, Vercel ship (completed 2026-04-17)
 
 ## Phase Details
 
@@ -75,7 +75,7 @@ From empty repo to a deployed internal AI triage tool in four phases. Phase 1 la
 **Plans**: 3 plans
   - [x] 04-01-PLAN.md — Batch AI classification pipeline (classifyBatch + classifyMissing + `npm run classify` CLI + POST /api/admin/classify) → AIEN-01, AIEN-02
   - [x] 04-02-PLAN.md — /insight page + APIs (top-issues, generate, snapshots list+detail) with single-call Claude analysis and snapshot history → INSG-01, INSG-02, INSG-03, INSG-04
-  - [ ] 04-03-PLAN.md — Vercel deployment (postinstall prisma generate, env vars, maxDuration=60, prod smoke tests) → DEPL-01
+  - [x] 04-03-PLAN.md — Vercel deployment (postinstall prisma generate, env vars, maxDuration=60, prod smoke tests) → DEPL-01
 **UI hint**: yes
 
 ## Progress
@@ -88,4 +88,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation & Seed Data | 5/5 | Complete | 2026-04-17 |
 | 2. Feedback List | 2/3 | In Progress|  |
 | 3. Dashboard & Impact Score | 2/2 | Complete   | 2026-04-17 |
-| 4. AI Insight & Deployment | 2/3 | In Progress|  |
+| 4. AI Insight & Deployment | 3/3 | Complete   | 2026-04-17 |

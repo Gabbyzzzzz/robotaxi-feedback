@@ -43,7 +43,7 @@
 
 ### Deployment
 
-- [ ] **DEPL-01**: App deploys to Vercel with Neon DB connection via environment variables; all pages load without errors in production
+- [x] **DEPL-01**: App deploys to Vercel with Neon DB connection via environment variables; all pages load without errors in production
 
 ## v2 Requirements
 
@@ -101,7 +101,7 @@
 | INSG-02 | Phase 4 | Complete |
 | INSG-03 | Phase 4 | Complete |
 | INSG-04 | Phase 4 | Complete |
-| DEPL-01 | Phase 4 | Pending |
+| DEPL-01 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 22 total
