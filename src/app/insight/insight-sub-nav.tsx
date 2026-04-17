@@ -27,6 +27,17 @@ export function InsightSubNav() {
 
       if (positions.length === 0) return;
 
+      // 页面底部时强制激活最后一个 section（避免最后一节因内容短、无法滚至阈值而永不激活）
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+      if (atBottom) {
+        setActive((prev) => {
+          const last = positions[positions.length - 1].id;
+          return prev === last ? prev : last;
+        });
+        return;
+      }
+
       // 选最后一个 top 已越过导航 (top - OFFSET <= 1) 的 section；
       // 若还没有任何 section 滚过顶部，则激活第一个
       let current: Pos["id"] = positions[0].id;
