@@ -10,9 +10,29 @@ import type { DistributionsResponse, DistributionBucket } from "@/types/dashboar
 
 interface Props { data: DistributionsResponse | null; loading: boolean; }
 
-const ACCENT = "#FF6600";
-const NEUTRAL = "#6B7280";
-const DONUT_COLORS = ["#FF6600", "#FF8533", "#FFAA66", "#FFD199", "#6B7280", "#9CA3AF"];
+// 橙色渐变色阶 — 排名 #1 最深，依次变浅；用于排序类柱状图
+const BAR_SHADES = [
+  "#CC4F00", // rank #1 — darkest
+  "#E65A00",
+  "#FF6600", // brand accent
+  "#FF7A1F",
+  "#FF8F3D",
+  "#FFA55C",
+  "#FFBB7A",
+  "#FFCF9A",
+  "#FFDFB8",
+  "#FFEAD1", // rank #10 — lightest
+];
+const BAR_FALLBACK = "#FFEAD1"; // 超出 10 名的兜底浅橙
+// 环形图色板 — 以品牌橙为主色，辅以蓝/绿/紫/琥珀/灰以保证切片可区分度
+const DONUT_COLORS = [
+  "#FF6600", // brand orange — largest slice
+  "#1F6FEB", // blue
+  "#16A34A", // green
+  "#A855F7", // purple
+  "#F59E0B", // amber
+  "#6B7280", // gray — smallest / "其他"
+];
 
 // 水平柱状图（按问题分类、按路线）
 function HBarBlock({ title, subtitle, buckets, loading, yAxisWidth = 96 }: {
@@ -39,7 +59,7 @@ function HBarBlock({ title, subtitle, buckets, loading, yAxisWidth = 96 }: {
                 <Tooltip />
                 <Bar dataKey="count" name="反馈数" radius={[0, 2, 2, 0]}>
                   {buckets.map((b, i) => (
-                    <Cell key={b.key} fill={i === 0 ? ACCENT : NEUTRAL} />
+                    <Cell key={b.key} fill={BAR_SHADES[i] ?? BAR_FALLBACK} />
                   ))}
                 </Bar>
               </BarChart>
@@ -76,7 +96,7 @@ function VBarBlock({ title, subtitle, buckets, loading }: {
                 <Tooltip />
                 <Bar dataKey="count" name="反馈数" radius={[2, 2, 0, 0]}>
                   {buckets.map((b, i) => (
-                    <Cell key={b.key} fill={i === 0 ? ACCENT : NEUTRAL} />
+                    <Cell key={b.key} fill={BAR_SHADES[i] ?? BAR_FALLBACK} />
                   ))}
                 </Bar>
               </BarChart>
