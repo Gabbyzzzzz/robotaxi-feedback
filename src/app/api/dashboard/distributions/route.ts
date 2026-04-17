@@ -48,7 +48,9 @@ export async function GET(): Promise<NextResponse<DistributionsResponse | { erro
       count: todMap.get(k) ?? 0,
     }));
 
-    return NextResponse.json({ byCategory, byCity, byRoute, byTimeOfDay });
+    return NextResponse.json({ byCategory, byCity, byRoute, byTimeOfDay }, {
+      headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=30" },
+    });
   } catch (err) {
     console.error("[GET /api/dashboard/distributions] DB error:", err);
     return NextResponse.json({ error: "数据库查询失败，请重试" }, { status: 500 });

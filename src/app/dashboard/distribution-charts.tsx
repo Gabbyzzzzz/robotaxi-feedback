@@ -15,8 +15,8 @@ const NEUTRAL = "#6B7280";
 const DONUT_COLORS = ["#FF6600", "#FF8533", "#FFAA66", "#FFD199", "#6B7280", "#9CA3AF"];
 
 // 水平柱状图（按问题分类、按路线）
-function HBarBlock({ title, subtitle, buckets, loading }: {
-  title: string; subtitle: string; buckets: DistributionBucket[]; loading: boolean;
+function HBarBlock({ title, subtitle, buckets, loading, yAxisWidth = 96 }: {
+  title: string; subtitle: string; buckets: DistributionBucket[]; loading: boolean; yAxisWidth?: number;
 }) {
   return (
     <Card className="shadow-sm">
@@ -35,7 +35,7 @@ function HBarBlock({ title, subtitle, buckets, loading }: {
               <BarChart data={buckets} layout="vertical" margin={{ top: 4, right: 16, left: 0, bottom: 4 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" horizontal={false} />
                 <XAxis type="number" allowDecimals={false} fontSize={12} />
-                <YAxis type="category" dataKey="label" width={96} fontSize={12} />
+                <YAxis type="category" dataKey="label" width={yAxisWidth} fontSize={12} />
                 <Tooltip />
                 <Bar dataKey="count" name="反馈数" radius={[0, 2, 2, 0]}>
                   {buckets.map((b, i) => (
@@ -136,7 +136,7 @@ export function DistributionCharts({ data, loading }: Props) {
     <section className="grid grid-cols-1 lg:grid-cols-2 gap-4" aria-label="分布图表">
       <HBarBlock title="按问题分类"       subtitle="AI 分类 (category) 分布"    buckets={data?.byCategory ?? []}   loading={isLoading} />
       <DonutBlock title="按城市"          subtitle="反馈来源城市分布"           buckets={data?.byCity ?? []}       loading={isLoading} />
-      <HBarBlock title="按路线 (Top 10)"  subtitle="反馈最多的 10 条路线"       buckets={data?.byRoute ?? []}      loading={isLoading} />
+      <HBarBlock title="按路线 (Top 10)"  subtitle="反馈最多的 10 条路线"       buckets={data?.byRoute ?? []}      loading={isLoading} yAxisWidth={140} />
       <VBarBlock title="按时段"           subtitle="早高峰 / 白天 / 晚高峰 / 夜间" buckets={data?.byTimeOfDay ?? []} loading={isLoading} />
     </section>
   );

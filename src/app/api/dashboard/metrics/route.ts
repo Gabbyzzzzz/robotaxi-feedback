@@ -13,7 +13,9 @@ export async function GET(): Promise<NextResponse<MetricsResponse | { error: str
     ]);
     const sumRating = ratingAgg._sum.rating ?? 0;
     const result = computeMetrics({ total, sumRating, positive, negative });
-    return NextResponse.json(result);
+    return NextResponse.json(result, {
+      headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=30" },
+    });
   } catch (err) {
     console.error("[GET /api/dashboard/metrics] DB error:", err);
     return NextResponse.json({ error: "数据库查询失败，请重试" }, { status: 500 });
