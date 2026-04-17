@@ -12,7 +12,15 @@ AI-powered feedback triage that tells ops and PMs exactly which Robotaxi system 
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] Prisma schema for Feedback, AIEnrichment, InsightSnapshot tables — *Validated in Phase 01: foundation-seed-data*
+- [x] PostgreSQL (Neon) connection via Prisma — *Validated in Phase 01: foundation-seed-data*
+- [x] Seed script generating 150 realistic Robotaxi feedback entries across 4 cities, 4 channels, with correct score distribution — *Validated in Phase 01: foundation-seed-data*
+- [x] Offline AI classification batch: issue_type, sentiment, severity, vehicle_area tags stored in AIEnrichment — *Validated in Phase 01: foundation-seed-data*
+- [x] English-to-Chinese label mapping via constants.ts (no hardcoded Chinese in components) — *Validated in Phase 01: foundation-seed-data*
+- [x] Feedback List page: paginated list with multi-dimension filtering (score, time, city, route, issue type, severity, channel) — *Validated in Phase 02: feedback-list*
+- [x] Feedback detail drawer: full text + AI enrichment tags inline — *Validated in Phase 02: feedback-list*
+- [x] Impact Score formula: frequency × severity_weight × negative_ratio (safety=3, functional=2, experience=1) — *Validated in Phase 03: dashboard-impact-score*
+- [x] Dashboard page: metric cards (total, avg score, positive/negative rate), trend chart, distribution charts, Top Issues preview — *Validated in Phase 03: dashboard-impact-score*
 
 ### Active
 
@@ -85,4 +93,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-17 after initialization*
+*Last updated: 2026-04-17 after Phase 03: dashboard-impact-score complete*
