@@ -99,3 +99,59 @@ robotaxi-feedback/
 - 覆盖 4 个城市（广州/上海/北京/武汉）
 - 覆盖 4 个渠道（app_rating 65% / customer_service 20% / social_media 10% / gov_complaint 5%）
 - 反馈文本贴近真实乘车场景,有交叉分布关联（详见 DATA-SCHEMA.md 4.8 节）
+
+<!-- GSD:project-start source:PROJECT.md -->
+## Project
+
+**Robotaxi 乘客反馈管理平台**
+
+An internal analytics tool for DiDi Autonomous Driving ops, management, and PM teams. It ingests raw passenger feedback from multiple channels, uses AI to classify and enrich each entry offline, then surfaces actionable issue lists with impact scores and product recommendations. The core job: turn 1,000 raw reviews into a prioritized "fix this first" list.
+
+**Core Value:** AI-powered feedback triage that tells ops and PMs exactly which Robotaxi system problems to fix next — without manual review of individual feedback entries.
+
+### Constraints
+
+- **Tech Stack**: Next.js 15 + Prisma + Neon + Claude API — already decided, not up for re-evaluation
+- **AI Cost**: No real-time classification per request — batch offline only to control API cost
+- **Scope**: No auth, no ticketing, no real-time multi-channel ingestion — internal demo tool with clean boundaries
+- **Data**: 150 simulated feedback entries covering 4 cities, 4 channels, realistic score distribution (5:25%, 4:20%, 3:25%, 2:18%, 1:12%)
+- **Language**: Chinese UI labels via constants mapping; English variable names, DB fields, API params; Chinese comments
+<!-- GSD:project-end -->
+
+<!-- GSD:stack-start source:STACK.md -->
+## Technology Stack
+
+Technology stack not yet documented. Will populate after codebase mapping or first phase.
+<!-- GSD:stack-end -->
+
+<!-- GSD:conventions-start source:CONVENTIONS.md -->
+## Conventions
+
+Conventions not yet established. Will populate as patterns emerge during development.
+<!-- GSD:conventions-end -->
+
+<!-- GSD:architecture-start source:ARCHITECTURE.md -->
+## Architecture
+
+Architecture not yet mapped. Follow existing patterns found in the codebase.
+<!-- GSD:architecture-end -->
+
+<!-- GSD:workflow-start source:GSD defaults -->
+## GSD Workflow Enforcement
+
+Before using Edit, Write, or other file-changing tools, start work through a GSD command so planning artifacts and execution context stay in sync.
+
+Use these entry points:
+- `/gsd:quick` for small fixes, doc updates, and ad-hoc tasks
+- `/gsd:debug` for investigation and bug fixing
+- `/gsd:execute-phase` for planned phase work
+
+Do not make direct repo edits outside a GSD workflow unless the user explicitly asks to bypass it.
+<!-- GSD:workflow-end -->
+
+<!-- GSD:profile-start -->
+## Developer Profile
+
+> Profile not yet configured. Run `/gsd:profile-user` to generate your developer profile.
+> This section is managed by `generate-claude-profile` -- do not edit manually.
+<!-- GSD:profile-end -->

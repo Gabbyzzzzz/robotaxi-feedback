@@ -94,9 +94,9 @@
 | DASH-02 | Phase 3 | Pending |
 | DASH-03 | Phase 3 | Pending |
 | DASH-04 | Phase 3 | Pending |
+| AIEN-03 | Phase 3 | Pending |
 | AIEN-01 | Phase 4 | Pending |
 | AIEN-02 | Phase 4 | Pending |
-| AIEN-03 | Phase 4 | Pending |
 | INSG-01 | Phase 4 | Pending |
 | INSG-02 | Phase 4 | Pending |
 | INSG-03 | Phase 4 | Pending |
@@ -108,6 +108,8 @@
 - Mapped to phases: 22
 - Unmapped: 0 ✓
 
+**Note on AIEN-03 placement:** Moved from Phase 4 to Phase 3 because the Impact Score formula is a prerequisite for the Dashboard's Top Issues preview (DASH-04), which is the first consumer of the formula. The batch classification pipeline (AIEN-01, AIEN-02) remains in Phase 4 alongside the Insight page that surfaces those tags.
+
 ---
 *Requirements defined: 2026-04-17*
-*Last updated: 2026-04-17 after initial definition*
+*Last updated: 2026-04-17 after roadmap creation (AIEN-03 moved to Phase 3)*
