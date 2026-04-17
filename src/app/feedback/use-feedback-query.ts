@@ -56,11 +56,22 @@ export function useFeedbackData(query: FeedbackListQuery) {
     setError(null);
 
     const url = `/api/feedback${buildQueryString(query)}`;
-    fetch(url, { signal: controller.signal })
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return (await res.json()) as FeedbackListResponse;
-      })
+
+    // 首次失败后自动重试一次（应对 Neon 连接冷启动）
+    const doFetch = (attempt: number): Promise<FeedbackListResponse> =>
+      fetch(url, { signal: controller.signal }).then(async (res) => {
+        if (!res.ok) {
+          if (attempt < 2) {
+            return new Promise<FeedbackListResponse>((resolve, reject) => {
+              setTimeout(() => doFetch(attempt + 1).then(resolve, reject), 800);
+            });
+          }
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return res.json() as Promise<FeedbackListResponse>;
+      });
+
+    doFetch(1)
       .then((body) => {
         setData(body);
         setLoading(false);

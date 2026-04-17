@@ -142,20 +142,28 @@ export async function GET(request: NextRequest): Promise<NextResponse<FeedbackLi
     };
   }
 
-  // 单次事务同时取 total 和分页行
-  const [total, rows] = await prisma.$transaction([
-    prisma.feedback.count({ where }),
-    prisma.feedback.findMany({
-      where,
-      orderBy: buildOrderBy(sort),
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-      include: { enrichment: true },
-    }),
-  ]);
+  try {
+    // 并行取 total 和分页行（避免 pooler 事务模式限制）
+    const [total, rows] = await Promise.all([
+      prisma.feedback.count({ where }),
+      prisma.feedback.findMany({
+        where,
+        orderBy: buildOrderBy(sort),
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+        include: { enrichment: true },
+      }),
+    ]);
 
-  const items = rows.map(toItem);
-  const totalPages = total === 0 ? 0 : Math.ceil(total / pageSize);
+    const items = rows.map(toItem);
+    const totalPages = total === 0 ? 0 : Math.ceil(total / pageSize);
 
-  return NextResponse.json({ items, total, page, pageSize, totalPages });
+    return NextResponse.json({ items, total, page, pageSize, totalPages });
+  } catch (err) {
+    console.error("[GET /api/feedback] DB error:", err);
+    return NextResponse.json(
+      { error: "数据库查询失败，请重试" },
+      { status: 500 },
+    ) as unknown as NextResponse<FeedbackListResponse>;
+  }
 }

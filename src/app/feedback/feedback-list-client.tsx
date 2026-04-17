@@ -38,6 +38,8 @@ export function FeedbackListClient() {
         items={data?.items ?? []}
         loading={loading}
         onRowClick={handleRowClick}
+        sort={query.sort}
+        onSortChange={(s) => updateQuery({ ...query, sort: s, page: 1 })}
       />
 
       {data ? (
