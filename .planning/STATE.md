@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-04-17)
 Phase: 04
 Plan: Not started
 Status: Phase complete — ready for verification
-Last activity: 2026-04-17
+Last activity: 2026-04-17 - Completed quick task 260417-tvd: 4 UI fixes nav + charts + insight sub-nav
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -113,6 +113,12 @@ Recent decisions affecting current work:
 ### Pending Todos
 
 None yet.
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260417-tvd | 4 UI fixes: nav active link highlight + logo style, dashboard gradient bar charts + donut colors, insight sub-nav scroll tracking | 2026-04-17 | 24cdaa3 | [260417-tvd-4-ui-fixes-nav-active-link-highlight-log](.planning/quick/260417-tvd-4-ui-fixes-nav-active-link-highlight-log/) |
 
 ### Blockers/Concerns
 
