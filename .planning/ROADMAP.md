@@ -44,7 +44,7 @@ From empty repo to a deployed internal AI triage tool in four phases. Phase 1 la
   4. User can reset all filters in one click and re-sort the list by time (newest/oldest) or rating (high/low)
 **Plans**: 3 plans
   - [x] 02-01-PLAN.md — `/api/feedback` route + shared types + D-14/D-15 badge color update + Vitest suite
-  - [ ] 02-02-PLAN.md — `/feedback` page: filter bar, URL-encoded state, table, pagination, sort, active filter chips
+  - [x] 02-02-PLAN.md — `/feedback` page: filter bar, URL-encoded state, table, pagination, sort, active filter chips
   - [ ] 02-03-PLAN.md — Detail Sheet (every Feedback + AIEnrichment field) + persistent top nav + UAT checkpoint
 **UI hint**: yes
 
@@ -81,6 +81,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Seed Data | 5/5 | Complete | 2026-04-17 |
-| 2. Feedback List | 0/3 | Not started | - |
+| 2. Feedback List | 2/3 | In Progress|  |
 | 3. Dashboard & Impact Score | 0/TBD | Not started | - |
 | 4. AI Insight & Deployment | 0/TBD | Not started | - |
