@@ -59,7 +59,7 @@ From empty repo to a deployed internal AI triage tool in four phases. Phase 1 la
   4. Clicking the Top Issues preview navigates the user to the full AI Insight page
 **Plans**: 2 plans
   - [x] 03-01-PLAN.md — CATEGORY_GROUP mapping + computeImpactScore helper + /api/dashboard/{metrics,trend,distributions,top-issues} routes
-  - [ ] 03-02-PLAN.md — Dashboard UI: MetricCards + TrendChart + DistributionCharts + TopIssuesPreview on / (Recharts + shadcn Card, DiDi orange accent)
+  - [x] 03-02-PLAN.md — Dashboard UI: MetricCards + TrendChart + DistributionCharts + TopIssuesPreview on / (Recharts + shadcn Card, DiDi orange accent)
 **UI hint**: yes
 
 ### Phase 4: AI Insight & Deployment
