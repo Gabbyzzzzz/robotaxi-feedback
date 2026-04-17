@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-04-17T11:10:36.240Z"
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-04-17T11:17:17.354Z"
 last_activity: 2026-04-17
 progress:
   total_phases: 4
   completed_phases: 3
   total_plans: 13
-  completed_plans: 11
+  completed_plans: 12
   percent: 0
 ---
 
@@ -26,7 +26,7 @@ See: .planning/PROJECT.md (updated 2026-04-17)
 ## Current Position
 
 Phase: 04 (ai-insight-deployment) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 Status: Ready to execute
 Last activity: 2026-04-17
 
@@ -62,6 +62,7 @@ Progress: [░░░░░░░░░░] 0%
 | Phase 03-dashboard-impact-score P02 | 2min | 3 tasks | 7 files |
 | Phase 03-dashboard-impact-score P03-02 | 30min | 4 tasks | 7 files |
 | Phase 04-ai-insight-deployment P01 | 4min | 3 tasks | 5 files |
+| Phase 04-ai-insight-deployment P02 | 5min | 3 tasks | 12 files |
 
 ## Accumulated Context
 
@@ -103,6 +104,8 @@ Recent decisions affecting current work:
 - [Phase 03-dashboard-impact-score]: Vertical BarChart for distributions: horizontal label axis shows full Chinese category names without truncation
 - [Phase 04-ai-insight-deployment]: MODEL_VERSION='claude-sonnet-4-6-v1' distinguishes real AI classifications from Phase 1 seed synthetic data
 - [Phase 04-ai-insight-deployment]: vi.hoisted() required in Vitest to hoist mock factories before class field initializers execute
+- [Phase 04-ai-insight-deployment]: JSON.stringify for summary/suggestions in InsightSnapshot Text columns; JSON.parse on read — avoids schema change, matches existing @db.Text fields
+- [Phase 04-ai-insight-deployment]: LATEST_VALUE sentinel in SnapshotSelect maps to null parent state — avoids string/null confusion in shadcn Select value
 
 ### Pending Todos
 
@@ -117,6 +120,6 @@ yet.
 
 ## Session Continuity
 
-Last session: 2026-04-17T11:10:36.237Z
-Stopped at: Completed 04-01-PLAN.md
+Last session: 2026-04-17T11:17:17.351Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None

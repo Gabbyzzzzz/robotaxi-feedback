@@ -36,10 +36,10 @@
 
 ### AI Insight
 
-- [ ] **INSG-01**: User can view Top Issues list ranked by Impact Score, showing issue type, count, impact score, and severity badge
-- [ ] **INSG-02**: User can trigger on-demand AI analysis that generates: structured summary per top issue (with typical passenger quotes) + product recommendations — both in a single Claude call
-- [ ] **INSG-03**: Each generated analysis is saved as an InsightSnapshot (timestamp + top issues + impact scores + summary + suggestions)
-- [ ] **INSG-04**: User can view history of past InsightSnapshots and load a previous one
+- [x] **INSG-01**: User can view Top Issues list ranked by Impact Score, showing issue type, count, impact score, and severity badge
+- [x] **INSG-02**: User can trigger on-demand AI analysis that generates: structured summary per top issue (with typical passenger quotes) + product recommendations — both in a single Claude call
+- [x] **INSG-03**: Each generated analysis is saved as an InsightSnapshot (timestamp + top issues + impact scores + summary + suggestions)
+- [x] **INSG-04**: User can view history of past InsightSnapshots and load a previous one
 
 ### Deployment
 
@@ -97,10 +97,10 @@
 | AIEN-03 | Phase 3 | Complete |
 | AIEN-01 | Phase 4 | Complete |
 | AIEN-02 | Phase 4 | Complete |
-| INSG-01 | Phase 4 | Pending |
-| INSG-02 | Phase 4 | Pending |
-| INSG-03 | Phase 4 | Pending |
-| INSG-04 | Phase 4 | Pending |
+| INSG-01 | Phase 4 | Complete |
+| INSG-02 | Phase 4 | Complete |
+| INSG-03 | Phase 4 | Complete |
+| INSG-04 | Phase 4 | Complete |
 | DEPL-01 | Phase 4 | Pending |
 
 **Coverage:**

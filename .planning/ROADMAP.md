@@ -74,7 +74,7 @@ From empty repo to a deployed internal AI triage tool in four phases. Phase 1 la
   5. The app is reachable on a public Vercel URL, connected to Neon via environment variables, with Dashboard, Feedback List, and AI Insight pages all loading without errors
 **Plans**: 3 plans
   - [x] 04-01-PLAN.md — Batch AI classification pipeline (classifyBatch + classifyMissing + `npm run classify` CLI + POST /api/admin/classify) → AIEN-01, AIEN-02
-  - [ ] 04-02-PLAN.md — /insight page + APIs (top-issues, generate, snapshots list+detail) with single-call Claude analysis and snapshot history → INSG-01, INSG-02, INSG-03, INSG-04
+  - [x] 04-02-PLAN.md — /insight page + APIs (top-issues, generate, snapshots list+detail) with single-call Claude analysis and snapshot history → INSG-01, INSG-02, INSG-03, INSG-04
   - [ ] 04-03-PLAN.md — Vercel deployment (postinstall prisma generate, env vars, maxDuration=60, prod smoke tests) → DEPL-01
 **UI hint**: yes
 
@@ -88,4 +88,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation & Seed Data | 5/5 | Complete | 2026-04-17 |
 | 2. Feedback List | 2/3 | In Progress|  |
 | 3. Dashboard & Impact Score | 2/2 | Complete   | 2026-04-17 |
-| 4. AI Insight & Deployment | 1/3 | In Progress|  |
+| 4. AI Insight & Deployment | 2/3 | In Progress|  |
